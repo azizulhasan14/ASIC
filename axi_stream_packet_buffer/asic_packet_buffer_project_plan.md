@@ -13,7 +13,7 @@ verification, constrained-random verification, coverage-driven
 verification, and UVM\
 **Development environment:** Ubuntu on WSL2\
 **Initial simulation tools:** Verilator, GTKWave, Make, Python, Git\
-**Repository status:** Project plan and initial specification baseline
+**Repository status:** D1 (spec/ADR) and D2 (FIFO RTL) complete; D3+ planned
 
 ------------------------------------------------------------------------
 
@@ -1474,7 +1474,9 @@ docs/verification_plan.md
 
 ## D2 --- FIFO RTL
 
-**Estimated duration:** 1--2 weeks
+**Status:** ✅ COMPLETED
+
+**Estimate:** 1--2 weeks
 
 ### Learn
 
@@ -1498,12 +1500,12 @@ docs/verification_plan.md
 
 ### Acceptance criteria
 
--   FIFO passes directed write/read scenarios.
--   Data ordering is correct.
--   Full and empty transitions are correct.
--   Pointer wraparound is correct.
--   Occupancy remains within legal bounds.
--   Reset returns the FIFO to empty.
+-   ✅ FIFO passes directed write/read scenarios.
+-   ✅ Data ordering is correct.
+-   ✅ Full and empty transitions are correct.
+-   ✅ Pointer wraparound is correct.
+-   ✅ Occupancy remains within legal bounds.
+-   ✅ Reset returns the FIFO to empty.
 
 ### Repository output
 
