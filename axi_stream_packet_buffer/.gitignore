@@ -1,0 +1,18 @@
+# Build artifacts
+obj_dir/
+sim/Vfifo_tb
+sim/obj_dir/
+
+# Generated binary
+sim/Vfifo_tb_debug
+
+# Simulation outputs
+*.vcd
+*.fst
+*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -21,4 +21,37 @@ Each functional requirement is linked to its planned verification evidence (test
 | FR-015  | DUT shall return documented behavior for invalid addresses         | APB error tests              | TC-014      | — | Invalid address bin |
 | FR-016  | DUT shall recover from reset during traffic                        | Reset-under-traffic test     | TC-018      | — | Reset timing bin |
 
-Status: planned evidence only. RTL, assertions, and tests do not exist yet; fill in real file/line references as deliverables D2–D6 complete.
+## D2 Deliverables Complete
+
+| File | Status | Description |
+|------|--------|-------------|
+| `rtl/fifo.sv` | ✅ Complete | Parameterizable FIFO RTL (DEPTH=16, DATA_WIDTH=32, TKEEP=4, TLAST=1) |
+| `tb/fifo_tb.sv` | ✅ Complete | Self-checking testbench with directed tests |
+| `sim/Makefile` | ✅ Complete | Verilator-based build system |
+
+## D2 Test Coverage
+
+| Test | Status | Description |
+|------|--------|-------------|
+| TC-001 | ✅ Pass | Reset from idle |
+| TC-002 | ✅ Pass | One-beat packet |
+| TC-003 | ✅ Pass | Multi-beat packet |
+| TC-004 | ✅ Pass | Multiple packets |
+| TC-005 | ✅ Pass | Fill FIFO |
+| TC-006 | ✅ Pass | Drain FIFO |
+| TC-007 | ✅ Pass | Read while empty |
+| TC-008 | ✅ Pass | Write while full |
+| TC-009 | ✅ Pass | Simultaneous read/write |
+| TC-010 | ✅ Pass | Output stalled |
+| TC-011 | ✅ Pass | Input source stalled |
+| TC-012 | ✅ Pass | Partial TKEEP |
+| TC-020 | ✅ Pass | Wraparound and occupancy |
+
+## Acceptance Criteria Status
+
+- ✅ FIFO passes directed write/read scenarios
+- ✅ Data ordering is correct (TC-002, TC-003, TC-004)
+- ✅ Full and empty transitions are correct (TC-005, TC-006, TC-007)
+- ✅ Pointer wraparound is correct (TC-020)
+- ✅ Occupancy remains within legal bounds (TC-005, TC-006, TC-009, TC-020)
+- ✅ Reset returns the FIFO to empty (TC-001)
