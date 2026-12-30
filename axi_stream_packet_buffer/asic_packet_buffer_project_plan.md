@@ -13,7 +13,7 @@ verification, constrained-random verification, coverage-driven
 verification, and UVM\
 **Development environment:** Ubuntu on WSL2\
 **Initial simulation tools:** Verilator, GTKWave, Make, Python, Git\
-**Repository status:** D1 (spec/ADR) and D2 (FIFO RTL) complete; D3+ planned
+**Repository status:** D1 (spec/ADR), D2 (FIFO RTL), and D3 (AXI4-Stream datapath) complete; D4+ planned
 
 ------------------------------------------------------------------------
 
@@ -1517,6 +1517,8 @@ sim/Makefile
 
 ## D3 --- AXI4-Stream Datapath
 
+**Status:** ✅ COMPLETED
+
 **Estimated duration:** 1--2 weeks
 
 ### Learn
@@ -1551,6 +1553,13 @@ rtl/axis_packet_buffer.sv
 tb/axis_datapath_tb.sv
 docs/axis_verification_results.md
 ```
+
+### D3 verification evidence
+
+-   D2 FIFO regression: 14 tests passed, 0 failed.
+-   D3 datapath regression: passed at the default depth of 16.
+-   Non-power-of-two datapath smoke test: passed at depth 5.
+-   Commands, tool version, and verification scope are recorded in `docs/axis_verification_results.md`.
 
 ## D4 --- APB3 Control and Registers
 

@@ -1,7 +1,9 @@
 # Build artifacts
 obj_dir/
 sim/Vfifo_tb
+sim/Vaxis_datapath_tb
 sim/obj_dir/
+obj_dir_axis/
 
 # Generated binary
 sim/Vfifo_tb_debug
