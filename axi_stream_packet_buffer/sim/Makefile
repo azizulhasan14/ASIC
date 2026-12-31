@@ -10,8 +10,12 @@ PROJECT_ROOT = /root/ASIC/axi_stream_packet_buffer
 DUT = $(PROJECT_ROOT)/rtl/fifo.sv
 TB = $(PROJECT_ROOT)/tb/fifo_tb.sv
 BIN = $(PROJECT_ROOT)/sim/Vfifo_tb
+AXIS_DUT = $(PROJECT_ROOT)/rtl/axis_packet_buffer.sv
+AXIS_TB = $(PROJECT_ROOT)/tb/axis_datapath_tb.sv
+AXIS_BIN = $(PROJECT_ROOT)/sim/Vaxis_datapath_tb
+AXIS_OBJ_DIR = $(PROJECT_ROOT)/obj_dir_axis
 
-.PHONY: all sim clean
+.PHONY: all sim axis_sim clean
 
 all: sim
 
@@ -26,10 +30,20 @@ $(BIN): $(DUT) $(TB)
 	@rm -rf $(PROJECT_ROOT)/obj_dir
 	@cd $(PROJECT_ROOT) && $(VERILATOR) $(VERILATOR_OPTS) -I./rtl ./rtl/fifo.sv ./tb/fifo_tb.sv -o $@
 
+# Week 3 datapath test uses its own build directory, leaving the D2 flow intact.
+axis_sim: $(AXIS_BIN)
+	@echo "=== Running AXI datapath simulation ==="
+	@$(AXIS_BIN)
+
+$(AXIS_BIN): $(DUT) $(AXIS_DUT) $(AXIS_TB)
+	@echo "=== Compiling AXI datapath with Verilator ==="
+	@cd $(PROJECT_ROOT) && $(VERILATOR) --trace --timing --top-module axis_datapath_tb --threads 2 --binary \
+		--Mdir $(AXIS_OBJ_DIR) -I./rtl ./rtl/fifo.sv ./rtl/axis_packet_buffer.sv ./tb/axis_datapath_tb.sv -o $@
+
 # Clean build artifacts
 clean:
-	rm -f $(BIN)
-	rm -rf $(PROJECT_ROOT)/obj_dir
+	rm -f $(BIN) $(AXIS_BIN)
+	rm -rf $(PROJECT_ROOT)/obj_dir $(AXIS_OBJ_DIR)
 
 # Debug build with more info
 debug:
