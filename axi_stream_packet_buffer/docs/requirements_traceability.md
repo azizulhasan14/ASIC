@@ -29,6 +29,16 @@ Each functional requirement is linked to its planned verification evidence (test
 | `tb/fifo_tb.sv` | ✅ Complete | Self-checking testbench with directed tests |
 | `sim/Makefile` | ✅ Complete | Verilator-based build system |
 
+## D3 AXI4-Stream Datapath
+
+| File | Status | Description |
+|------|--------|-------------|
+| `rtl/axis_packet_buffer.sv` | Implemented | Thin wrapper around the D2 FIFO; FIFO remains the sole owner of stream handshakes |
+| `tb/axis_datapath_tb.sv` | Implemented | Interface-level scoreboard and directed/random datapath checks |
+| `sim/Makefile` | Extended | `axis_sim` target uses a separate Verilator build directory |
+
+The D3 test exercises reset, empty/full boundaries, output stalls, data and sideband ordering, and deterministic backpressure traffic. Run `make axis_sim` for D3 and `make sim` for the existing D2 FIFO regression. Test results are recorded in `docs/axis_verification_results.md`.
+
 ## D2 Test Coverage
 
 | Test | Status | Description |
